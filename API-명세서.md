@@ -21,14 +21,16 @@
     success: true
     msg: "성공"
     data : {
-        "title": 콘서트 제목,
-        "singer": 가수명,
-        "schedule": {
-            "scheduleId": 스케줄 아이디,
-            "capacity": 콘서트 정원,
-            "reservation_count": 현재 신청 인원,
-            "start_time": 예약 시작 날짜,
-            "end_time": 예약 종료 날짜
+        "concert": {
+            "title": 콘서트 제목,
+            "singer": 가수명,
+            "schedule": {
+                "scheduleId": 스케줄 아이디,
+                "capacity": 콘서트 정원,
+                "reservation_count": 현재 신청 인원,
+                "start_time": 예약 시작 날짜,
+                "end_time": 예약 종료 날짜
+            }
         }
     }
 }
@@ -89,7 +91,7 @@
                 "status": 좌석 상태
             },
             좌석2: {
- 
+                ...
             }
         ]
     }
@@ -121,7 +123,10 @@
     success: true
     msg:
     data : {
-
+        "payment": {
+            "paymentId": 결제 아이디,
+            "ticketId": 티켓 아이디
+        }
     }
 }
 ```
@@ -147,7 +152,9 @@
     success: true
     msg:
     data : {
-
+        "point": {
+            "point": 현재 포인트
+        }
     }
 }
 ```
@@ -163,7 +170,8 @@
 [ Request ]
 ```
 {
-    "userId": 유저 아이디
+    "userId": 유저 아이디,
+    "amount": 금액
 }
 ```
 
@@ -173,7 +181,11 @@
     success: true
     msg:
     data : {
-
+        "point_history": {
+            "type": 충전,
+            "amount": 충전 금액,
+            "after_amount": 충전 후 금액
+        }
     }
 }
 ```
@@ -190,6 +202,7 @@
 ```
 {
     "userId": 유저 아이디
+    "amount": 금액
 }
 ```
 
@@ -199,7 +212,11 @@
     success: true
     msg:
     data : {
-
+        "point_history": {
+            "type": 사용,
+            "amount": 사용 금액,
+            "after_amount": 사용 후 금액
+        }
     }
 }
 ```
@@ -226,7 +243,9 @@
     success: true
     msg:
     data : {
-
+        "payment": {
+            "status": 결제 상태
+        }
     }
 }
 ```

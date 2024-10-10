@@ -15,13 +15,21 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
-    msg:
+    msg: "성공"
     data : {
-
+        "title": 콘서트 제목,
+        "singer": 가수명,
+        "schedule": {
+            "scheduleId": 스케줄 아이디,
+            "capacity": 콘서트 정원,
+            "reservation_count": 현재 신청 인원,
+            "start_time": 예약 시작 날짜,
+            "end_time": 예약 종료 날짜
+        }
     }
 }
 ```
@@ -41,13 +49,13 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
-    msg:
+    msg: "성공"
     data : {
-
+        "queueId": 대기열 아이디(uuid)
     }
 }
 ```
@@ -58,22 +66,32 @@
 
 | METHOD | URL | DESC |
 |--------|--------|--------|
-| GET | /api/v1/seat/{scheduleId} | 예약 콘서트 좌석 조회 |
+| GET | /api/v1/seat/{scheduleId} | 콘서트 모든 좌석 조회 |
 
 [ Request ]
 ```
 {
-
+    
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
     msg:
     data : {
-
+        "seats": [
+            좌석1: {
+                "seatId": 좌석 아이디,
+                "scheduleId": 스케줄 아이디,
+                "userId": 유저 아이디,
+                "status": 좌석 상태
+            },
+            좌석2: {
+ 
+            }
+        ]
     }
 }
 ```
@@ -96,7 +114,7 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 
 ```
 {
@@ -123,7 +141,7 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
@@ -149,7 +167,7 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
@@ -175,7 +193,7 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
@@ -202,7 +220,7 @@
 }
 ```
 
-[ Response ]
+[ Response(OK) ]
 ```
 {
     success: true
